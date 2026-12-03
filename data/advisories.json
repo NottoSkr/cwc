@@ -1,0 +1,9 @@
+[
+  {
+    "brand": "Coldcard",
+    "models": [],
+    "severity": "yellow",
+    "summary": "In July 2026 attackers drained Coldcard wallets whose seeds were generated with weakened randomness after a firmware change. We can't tell which firmware made your seed. Check Coinkite's official advisory, and if your seed may be affected, move to a brand-new seed.",
+    "sourceUrl": "https://www.pymnts.com/cybersecurity/2026/ai-collapses-exploit-window-crypto-wallet-hack/"
+  }
+]

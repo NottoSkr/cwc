@@ -1,0 +1,29 @@
+[
+  {
+    "name": "CryptoBilis",
+    "aliases": ["cryptobilis", "crypto bilis"],
+    "country": "Malaysia / Philippines / Indonesia",
+    "brands": ["Ledger"],
+    "summary": "Ledger devices sold through this reseller had hidden chips that sent recovery phrases to attackers (disclosed October 2026).",
+    "sourceUrl": "https://www.bit.com/knowledge-hub/ledger-cryptobilis-hack",
+    "reported": "2026-10-14"
+  },
+  {
+    "name": "Virgin Megastore Dubai",
+    "aliases": ["virgin megastore", "virgin mega store"],
+    "country": "UAE",
+    "brands": ["Ledger"],
+    "summary": "Two owners reported losing about $604,000 from Ledger devices they said were bought here, even though it is an authorized retailer (November 2026).",
+    "sourceUrl": "https://cointelegraph.com/news/ledger-hardware-implant-saga-reaches-dubais-virgin-megastore",
+    "reported": "2026-11-18"
+  },
+  {
+    "name": "TikTok / Douyin sellers",
+    "aliases": ["tiktok", "tik tok", "douyin"],
+    "country": "Global",
+    "brands": [],
+    "summary": "A buyer lost $6.9 million after using a 'sealed, brand-new' hardware wallet bought through a TikTok-style video app.",
+    "sourceUrl": "https://cointelegraph.com/explained/they-trusted-a-sealed-wallet-from-tiktok-and-it-cost-them-69m",
+    "reported": "2026"
+  }
+]
