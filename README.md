@@ -1,0 +1,2 @@
+# cwc
+cold wallet check
