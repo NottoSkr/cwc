@@ -20,10 +20,10 @@ npm run dev
 ```
 
 ## Deploy checklist
-See `.env.example`. After deploying:
-1. Telegram webhook: `https://api.telegram.org/bot<TOKEN>/setWebhook?url=<PUBLIC_BASE_URL>/api/telegram&secret_token=<TELEGRAM_WEBHOOK_SECRET>`
-2. Helius: create one **raw** webhook (any address to start), set its ID in `HELIUS_WEBHOOK_ID`. The app rewrites its address list whenever someone links a Solana wallet.
-3. The cron in `vercel.json` runs every 5 minutes (Vercel Pro).
+Set the env vars in `.env.example`. That's it:
+- The Telegram webhook registers itself on the first cron run (within 5 minutes of deploy).
+- The Helius webhook is created automatically the first time someone links a Solana wallet.
+- The cron in `vercel.json` runs every 5 minutes (Vercel Pro).
 
 Design: `docs/superpowers/specs/`. Plan: `docs/superpowers/plans/`.
 

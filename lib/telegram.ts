@@ -1,4 +1,5 @@
-import type { Store } from '@/lib/store'
+import type { KV, Store } from '@/lib/store'
+import { createHash } from 'node:crypto'
 import { short } from '@/lib/checks/common'
 
 export async function sendTelegram(chatId: number, text: string): Promise<void> {
@@ -69,4 +70,21 @@ export async function handleTelegramUpdate(update: any, headerSecret: string | n
   }
   await deps.send(chatId, HELP)
   return { status: 200 }
+}
+
+/** Registers the bot's webhook with Telegram once (re-registers if the URL or secret changes). */
+export async function ensureTelegramWebhook(kv: KV, env: Record<string, string | undefined> = process.env): Promise<void> {
+  const { TELEGRAM_BOT_TOKEN, TELEGRAM_WEBHOOK_SECRET, PUBLIC_BASE_URL } = env
+  if (!TELEGRAM_BOT_TOKEN || !TELEGRAM_WEBHOOK_SECRET || !PUBLIC_BASE_URL) return
+  const url = `${PUBLIC_BASE_URL}/api/telegram`
+  const fingerprint = createHash('sha256').update(`${TELEGRAM_BOT_TOKEN}|${TELEGRAM_WEBHOOK_SECRET}|${url}`).digest('hex')
+  if ((await kv.get<string>('setup:telegram')) === fingerprint) return
+  const res = await fetch(`https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/setWebhook`, {
+    method: 'POST',
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({ url, secret_token: TELEGRAM_WEBHOOK_SECRET, allowed_updates: ['message'] }),
+  })
+  const json = await res.json().catch(() => null)
+  if (!res.ok || !json?.ok) throw new Error(`telegram setWebhook failed: HTTP ${res.status}`)
+  await kv.set('setup:telegram', fingerprint)
 }

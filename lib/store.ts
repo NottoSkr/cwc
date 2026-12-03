@@ -89,12 +89,16 @@ export function createStore(kv: KV) {
 
 export type Store = ReturnType<typeof createStore>
 
+let cachedKV: KV | undefined
 let cached: Store | undefined
-export function getStore(): Store {
-  if (cached) return cached
+export function getKV(): KV {
+  if (cachedKV) return cachedKV
   const url = process.env.UPSTASH_REDIS_REST_URL ?? process.env.KV_REST_API_URL
   const token = process.env.UPSTASH_REDIS_REST_TOKEN ?? process.env.KV_REST_API_TOKEN
   if (!url || !token) throw new Error('Upstash Redis is not configured')
-  cached = createStore(new Redis({ url, token }) as unknown as KV)
-  return cached
+  cachedKV = new Redis({ url, token }) as unknown as KV
+  return cachedKV
+}
+export function getStore(): Store {
+  return (cached ??= createStore(getKV()))
 }

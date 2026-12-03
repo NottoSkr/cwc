@@ -1,5 +1,5 @@
 import { handleTelegramUpdate } from '@/lib/telegram'
-import { getStore } from '@/lib/store'
+import { getStore, getKV } from '@/lib/store'
 import { sendTelegram } from '@/lib/telegram'
 import { syncHeliusAddresses } from '@/lib/helius-sync'
 import { fetchTokenAccounts } from '@/lib/solana/client'
@@ -12,7 +12,7 @@ export async function POST(request: Request) {
       secret: process.env.TELEGRAM_WEBHOOK_SECRET,
       store,
       send: sendTelegram,
-      sync: () => syncHeliusAddresses(store),
+      sync: () => syncHeliusAddresses(store, process.env, getKV()),
       tokenAccounts: (a) => fetchTokenAccounts(a, `https://mainnet.helius-rpc.com/?api-key=${process.env.HELIUS_API_KEY ?? ''}`),
     })
     return new Response(null, { status: res.status })
