@@ -26,3 +26,7 @@ See `.env.example`. After deploying:
 3. The cron in `vercel.json` runs every 5 minutes (Vercel Pro).
 
 Design: `docs/superpowers/specs/`. Plan: `docs/superpowers/plans/`.
+
+## License
+Free to read, use, and share for **noncommercial** purposes under the [PolyForm Noncommercial License 1.0.0](LICENSE.md).
+Want to use it commercially (in a paid product or service)? Reach out for a commercial license: nottoskr@proton.me
